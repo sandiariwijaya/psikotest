@@ -270,6 +270,27 @@ class _LinePainter extends CustomPainter {
   bool shouldRepaint(covariant _LinePainter old) => true;
 }
 
+/// Baris identitas pembuat aplikasi.
+class PembuatFooter extends StatelessWidget {
+  const PembuatFooter({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 14),
+      child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        Icon(Icons.storefront_rounded, size: 16, color: fade(cs.onSurface, 0.6)),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Text(pembuatApp,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: fade(cs.onSurface, 0.7))),
+        ),
+      ]),
+    );
+  }
+}
+
 /// Dialog PIN pengawas. Mengembalikan true bila PIN kosong / benar.
 Future<bool> checkPin(BuildContext context) async {
   final pin = AppScope.read(context).settings.pin;

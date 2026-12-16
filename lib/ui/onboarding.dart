@@ -169,6 +169,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         label: const Text('Lanjut'),
         style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
       ),
+      const SizedBox(height: 8),
+      const PembuatFooter(),
     ]);
   }
 

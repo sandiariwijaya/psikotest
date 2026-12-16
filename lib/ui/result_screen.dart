@@ -36,6 +36,11 @@ class ResultScreen extends StatelessWidget {
               onPressed: () => sharePdf(context, result),
             ),
             IconButton(
+              tooltip: 'Ekspor JPG',
+              icon: const Icon(Icons.image_rounded),
+              onPressed: () => askShareJpg(context, result),
+            ),
+            IconButton(
               tooltip: 'Cetak',
               icon: const Icon(Icons.print_rounded),
               onPressed: () => printPdf(context, result),
@@ -58,7 +63,7 @@ Widget _page(BuildContext context, List<Widget> children) {
   final st = AppScope.of(context).settings;
   final tablet = isTabletLayout(context, st.layout);
   return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 40), children: [
-    ContentBox(max: tablet ? 980 : 680, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children)),
+    ContentBox(max: tablet ? 980 : 680, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [...children, const PembuatFooter()])),
   ]);
 }
 

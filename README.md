@@ -8,7 +8,7 @@ Aplikasi psikotes untuk HP & tablet:
 - **Hasil:** estimasi IQ, aspek kemampuan, sikap kerja (Panker/Tianker/Janker/Hanker),
   kepribadian/bakat, saran, **Weton Jawa + hasil versi Jawa**, dan **VS** (psikologi vs weton).
 - **Fitur lain:** Latihan Hitungan (+ − × :), mode latihan psikotes, banyak peserta, riwayat,
-  PDF bagikan/cetak, kalkulator weton & kecocokan, PIN pengawas, sembunyikan hasil dari peserta,
+  PDF & JPG bagikan/cetak, rumus penilaian di Panduan, kalkulator weton & kecocokan, PIN pengawas, sembunyikan hasil dari peserta,
   pengaturan warna/tema gelap/layout HP-Tablet/ukuran huruf/sudut kartu, Kraepelin bisa diatur.
 
 ## Build APK lewat GitHub

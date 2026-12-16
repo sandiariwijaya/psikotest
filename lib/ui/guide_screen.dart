@@ -31,6 +31,45 @@ class GuideScreen extends StatelessWidget {
           'Tafsirnya berasal dari primbon. $disclaimerWeton'],
       ['⚖️', 'Psikologi VS Weton', 'Tab VS membandingkan profil watak dari jawaban tes (psikologi) dengan tafsir weton (budaya). '
           'Utamakan hasil psikologi untuk keputusan penting.'],
+      ['🧮', 'Rumus: Skor Kemampuan & IQ',
+          '• Skor subtes (%) = jumlah benar ÷ jumlah soal × 100. Soal tidak dijawab dihitung salah.\n'
+          '• Daya ingat (anak): skor per ronde = benar − salah pilih (minimal 0).\n'
+          '• Rata-rata kognitif (P) = rata-rata % subtes kognitif.\n'
+          '   Dewasa: Verbal, Numerik, Logika, Figural. Anak: Pengamatan, Bahasa, Berhitung, Pola, Daya Ingat.\n'
+          '• Estimasi IQ = 100 + 15 × (P − μ) ÷ 17, dengan μ = 55 (dewasa) atau 60 (anak); dibatasi 60–145.\n'
+          '• Kategori: ≥130 Sangat Superior • 120–129 Superior • 110–119 Di Atas Rata-rata • 90–109 Rata-rata • '
+          '80–89 Di Bawah Rata-rata • 70–79 Batas Bawah • <70 Rendah.\n'
+          '• Tingkat per aspek: ≥66% Tinggi • 40–65% Sedang • <40% Rendah.'],
+      ['📝', 'Rumus: Kraepelin / Pauli',
+          '• Panker (kecepatan) = rata-rata jumlah jawaban per lajur. Laju = Panker ÷ detik per lajur.\n'
+          '   Dewasa: ≥1,0 Tinggi • ≥0,7 Sedang • lainnya Rendah. Anak <9 th: ≥0,5 / ≥0,3. Anak ≥9 th: ≥0,7 / ≥0,45.\n'
+          '• Tianker (ketelitian) = jumlah salah ÷ jumlah jawaban. ≤3% Sangat teliti • ≤8% Teliti • >8% Kurang teliti.\n'
+          '• Janker (keajegan) = lajur terbanyak − lajur tersedikit. Janker ÷ Panker ≤0,25 Stabil • ≤0,5 Cukup stabil • >0,5 Kurang stabil.\n'
+          '• Hanker (ketahanan) = kemiringan garis regresi jawaban per lajur × (jumlah lajur − 1) ÷ Panker. '
+          '≥ −5% Baik • ≥ −20% Cukup • < −20% Mudah lelah.'],
+      ['📏', 'Rumus: Kepribadian, Minat & Gaya Belajar',
+          '• Jawaban skala diberi nilai 1 s.d. m (m = 5 untuk dewasa, 3 untuk anak).\n'
+          '• Pernyataan terbalik (negatif) dibalik: nilai = m + 1 − jawaban.\n'
+          '• Skor dimensi (%) = Σ(nilai − 1) ÷ (jumlah pernyataan × (m − 1)) × 100.\n'
+          '• ≥66% Tinggi • 40–65% Sedang • <40% Rendah. Minat/bakat/gaya belajar teratas = skor tertinggi.\n'
+          '• Skala kejujuran ≥75% → jawaban cenderung ingin terlihat sempurna (faking good).'],
+      ['🏁', 'Rumus: Kesimpulan Akhir',
+          'Sistem poin:\n'
+          '• IQ ≥110: +2 • IQ 90–109: +1 • IQ <80: −1\n'
+          '• Kraepelin: kecepatan Tinggi +1 • tidak "kurang teliti" +1 • "mudah lelah" −1\n'
+          '• Dewasa: Kedisiplinan & Stabilitas Emosi masing-masing Tinggi +1 / Rendah −1.\n'
+          '   Total ≥5 DISARANKAN • 3–4 DIPERTIMBANGKAN • ≤2 PERLU PENGEMBANGAN.\n'
+          '• Anak: tiap aspek sosial-emosi Tinggi +1 / Rendah −1.\n'
+          '   Total ≥4 Sangat Baik • 2–3 Baik • ≤1 Perlu Pendampingan.'],
+      ['🗓️', 'Rumus: Weton & VS',
+          '• Pasaran = (selisih hari dari 17 Agustus 1945 [Jumat Legi]) mod 5 → Legi, Pahing, Pon, Wage, Kliwon.\n'
+          '• Neptu hari: Minggu 5, Senin 4, Selasa 3, Rabu 7, Kamis 8, Jumat 6, Sabtu 9.\n'
+          '• Neptu pasaran: Legi 5, Pahing 9, Pon 7, Wage 4, Kliwon 8. Neptu weton = neptu hari + neptu pasaran (7–18).\n'
+          '• Watak versi Jawa: nilai awal 3 per aspek, ditambah/dikurangi sesuai watak hari & pasaran (skala 1–5). '
+          '<2,6 Rendah • 2,6–3,4 Sedang • >3,4 Tinggi.\n'
+          '• VS: tingkat sama = 1, beda satu tingkat = 0,5, berlawanan = 0; minat/bakat ada yang sama = 1. '
+          'Kecocokan (%) = rata-rata nilai × 100.\n'
+          '• Kecocokan dua weton = (neptu A + neptu B) mod 9 → Pegat, Ratu, Jodoh, Topo, Tinari, Padu, Sujanan, Pesthi.'],
       ['ℹ️', 'Catatan', disclaimerPsikologi],
     ];
     return Scaffold(
@@ -55,6 +94,7 @@ class GuideScreen extends StatelessWidget {
                   ),
                 ),
               ),
+            const PembuatFooter(),
           ]),
         ),
       ]),

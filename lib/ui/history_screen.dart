@@ -77,6 +77,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       onSelected: (v) async {
                         if (v == 'pdf') {
                           await sharePdf(context, r);
+                        } else if (v == 'jpg') {
+                          await askShareJpg(context, r);
                         } else if (v == 'print') {
                           await printPdf(context, r);
                         } else if (v == 'del') {
@@ -86,6 +88,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       },
                       itemBuilder: (_) => const [
                         PopupMenuItem(value: 'pdf', child: Text('Bagikan PDF')),
+                        PopupMenuItem(value: 'jpg', child: Text('Ekspor JPG')),
                         PopupMenuItem(value: 'print', child: Text('Cetak')),
                         PopupMenuItem(value: 'del', child: Text('Hapus', style: TextStyle(color: Colors.red))),
                       ],

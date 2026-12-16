@@ -78,4 +78,6 @@ const rainbow = <Color>[
   Color(0xFF42A5F5), Color(0xFF5C6BC0), Color(0xFFAB47BC), Color(0xFFEC407A),
 ];
 
+const pembuatApp = 'Pembuat : Warung Aplikasi Madiun - 081330209797';
+
 String newId() => DateTime.now().microsecondsSinceEpoch.toString();

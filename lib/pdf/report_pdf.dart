@@ -1,6 +1,12 @@
+import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart' show BuildContext, ScaffoldMessenger, SnackBar, Text;
+import 'package:image/image.dart' as img;
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
+
+import 'package:flutter/material.dart'
+    show BuildContext, Icon, Icons, ListTile, Navigator, SafeArea, ScaffoldMessenger, SnackBar, Text, Column, MainAxisSize, showModalBottomSheet;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -86,6 +92,7 @@ Future<Uint8List> buildPdf(TestResult result) async {
           pw.Text('LAPORAN HASIL PSIKOTEST', style: pw.TextStyle(fontSize: 17, fontWeight: pw.FontWeight.bold, color: primary)),
           pw.Text(_t('${r.moduleLabel}${rep.practice ? ' - MODE LATIHAN' : ''}'), style: const pw.TextStyle(fontSize: 10)),
           pw.Text(_t('Tanggal tes: ${tglJam(r.date)}'), style: const pw.TextStyle(fontSize: 9)),
+          pw.Text(pembuatApp, style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold, color: gold)),
         ]),
       ),
     ]),
@@ -215,9 +222,13 @@ Future<Uint8List> buildPdf(TestResult result) async {
   doc.addPage(pw.MultiPage(
     pageFormat: PdfPageFormat.a4,
     margin: const pw.EdgeInsets.fromLTRB(36, 32, 36, 32),
-    footer: (ctx) => pw.Align(
-      alignment: pw.Alignment.centerRight,
-      child: pw.Text('Psikotest & Weton Jawa - halaman ${ctx.pageNumber}/${ctx.pagesCount}', style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey600)),
+    footer: (ctx) => pw.Container(
+      padding: const pw.EdgeInsets.only(top: 4),
+      decoration: const pw.BoxDecoration(border: pw.Border(top: pw.BorderSide(color: PdfColors.grey400, width: 0.5))),
+      child: pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [
+        pw.Text(pembuatApp, style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey700)),
+        pw.Text('Psikotest & Weton Jawa - halaman ${ctx.pageNumber}/${ctx.pagesCount}', style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey600)),
+      ]),
     ),
     build: (ctx) => body,
   ));
@@ -240,4 +251,89 @@ Future<void> printPdf(BuildContext context, TestResult r) async {
   } catch (e) {
     if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Gagal mencetak: $e')));
   }
+}
+
+// ============================ EKSPOR JPG ============================
+
+/// Mengubah laporan PDF menjadi gambar JPG (latar putih).
+/// [perHalaman] = true -> satu file per halaman; false -> satu gambar panjang.
+Future<List<Uint8List>> buildJpg(TestResult result, {bool perHalaman = false, double dpi = 130}) async {
+  final pdf = await buildPdf(result);
+  final pages = <img.Image>[];
+  await for (final page in Printing.raster(pdf, dpi: dpi)) {
+    final src = img.Image.fromBytes(
+      width: page.width,
+      height: page.height,
+      bytes: page.pixels.buffer,
+      bytesOffset: page.pixels.offsetInBytes,
+      numChannels: 4,
+      order: img.ChannelOrder.rgba,
+    );
+    final white = img.Image(width: page.width, height: page.height);
+    img.fill(white, color: img.ColorRgb8(255, 255, 255));
+    img.compositeImage(white, src);
+    pages.add(white);
+  }
+  if (pages.isEmpty) return [];
+  if (perHalaman || pages.length == 1) {
+    return [for (final p in pages) img.encodeJpg(p, quality: 88)];
+  }
+  const gap = 16;
+  final w = pages.map((e) => e.width).reduce((a, b) => a > b ? a : b);
+  final h = pages.fold<int>(0, (a, b) => a + b.height) + gap * (pages.length - 1);
+  final canvas = img.Image(width: w, height: h);
+  img.fill(canvas, color: img.ColorRgb8(225, 225, 225));
+  int y = 0;
+  for (final p in pages) {
+    img.compositeImage(canvas, p, dstX: (w - p.width) ~/ 2, dstY: y);
+    y += p.height + gap;
+  }
+  return [img.encodeJpg(canvas, quality: 85)];
+}
+
+Future<void> shareJpg(BuildContext context, TestResult r, {bool perHalaman = false}) async {
+  final messenger = ScaffoldMessenger.of(context);
+  messenger.showSnackBar(const SnackBar(content: Text('Membuat gambar JPG...'), duration: Duration(seconds: 2)));
+  try {
+    final images = await buildJpg(r, perHalaman: perHalaman);
+    if (images.isEmpty) throw Exception('halaman kosong');
+    final dir = await getTemporaryDirectory();
+    final base = _fileName(r).replaceAll('.pdf', '');
+    final files = <XFile>[];
+    for (int i = 0; i < images.length; i++) {
+      final name = images.length == 1 ? '$base.jpg' : '${base}_hal${i + 1}.jpg';
+      final f = File('${dir.path}/$name');
+      await f.writeAsBytes(images[i], flush: true);
+      files.add(XFile(f.path, mimeType: 'image/jpeg', name: name));
+    }
+    await Share.shareXFiles(files, text: 'Hasil Psikotest ${r.name}\n$pembuatApp');
+  } catch (e) {
+    messenger.showSnackBar(SnackBar(content: Text('Gagal membuat JPG: $e')));
+  }
+}
+
+/// Pilihan bentuk JPG lalu bagikan.
+Future<void> askShareJpg(BuildContext context, TestResult r) async {
+  final pilih = await showModalBottomSheet<bool>(
+    context: context,
+    showDragHandle: true,
+    builder: (ctx) => SafeArea(
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        ListTile(
+          leading: const Icon(Icons.view_day_rounded),
+          title: const Text('Satu gambar panjang'),
+          subtitle: const Text('Semua halaman digabung menjadi 1 file JPG'),
+          onTap: () => Navigator.pop(ctx, false),
+        ),
+        ListTile(
+          leading: const Icon(Icons.collections_rounded),
+          title: const Text('Per halaman'),
+          subtitle: const Text('Setiap halaman menjadi file JPG terpisah'),
+          onTap: () => Navigator.pop(ctx, true),
+        ),
+      ]),
+    ),
+  );
+  if (pilih == null || !context.mounted) return;
+  await shareJpg(context, r, perHalaman: pilih);
 }
