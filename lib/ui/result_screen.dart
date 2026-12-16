@@ -63,7 +63,7 @@ Widget _page(BuildContext context, List<Widget> children) {
   final st = AppScope.of(context).settings;
   final tablet = isTabletLayout(context, st.layout);
   return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 40), children: [
-    ContentBox(max: tablet ? 980 : 680, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [...children, const PembuatFooter()])),
+    ContentBox(max: tablet ? 980 : 680, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children)),
   ]);
 }
 

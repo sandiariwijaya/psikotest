@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'core/app_state.dart';
 import 'ui/home.dart';
 import 'ui/onboarding.dart';
+import 'ui/widgets.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -59,9 +60,18 @@ class _AppView extends StatelessWidget {
       builder: (ctx, child) {
         final mq = MediaQuery.of(ctx);
         final sys = mq.textScaler.scale(10) / 10;
+        final keyboard = mq.viewInsets.bottom > 0;
         return MediaQuery(
           data: mq.copyWith(textScaler: TextScaler.linear((sys * s.fontScale).clamp(0.7, 2.0))),
-          child: child ?? const SizedBox(),
+          child: Column(children: [
+            Expanded(
+              child: keyboard
+                  ? (child ?? const SizedBox())
+                  : Builder(builder: (c2) => MediaQuery.removePadding(context: c2, removeBottom: true, child: child ?? const SizedBox())),
+            ),
+            // Nama pembuat tampil tetap di semua halaman (disembunyikan saat keyboard terbuka).
+            if (!keyboard) const PembuatBar(),
+          ]),
         );
       },
       home: const RootGate(),

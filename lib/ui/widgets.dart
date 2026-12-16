@@ -270,23 +270,32 @@ class _LinePainter extends CustomPainter {
   bool shouldRepaint(covariant _LinePainter old) => true;
 }
 
-/// Baris identitas pembuat aplikasi.
-class PembuatFooter extends StatelessWidget {
-  const PembuatFooter({super.key});
+/// Bilah nama pembuat di bawah layar (dipasang global di main.dart).
+class PembuatBar extends StatelessWidget {
+  const PembuatBar({super.key});
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 14),
-      child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Icon(Icons.storefront_rounded, size: 16, color: fade(cs.onSurface, 0.6)),
-        const SizedBox(width: 6),
-        Flexible(
-          child: Text(pembuatApp,
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: fade(cs.onSurface, 0.7))),
+    return Material(
+      color: cs.surfaceContainerHigh,
+      child: SafeArea(
+        top: false,
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+          decoration: BoxDecoration(border: Border(top: BorderSide(color: fade(cs.outlineVariant, 0.8)))),
+          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Icon(Icons.storefront_rounded, size: 14, color: cs.primary),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(pembuatApp,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: cs.onSurfaceVariant)),
+            ),
+          ]),
         ),
-      ]),
+      ),
     );
   }
 }

@@ -209,7 +209,6 @@ class SettingsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             const Center(child: Text('Psikotest & Weton Jawa • versi 1.1.0', style: TextStyle(fontSize: 12))),
-            const PembuatFooter(),
           ]),
         ),
       ]),

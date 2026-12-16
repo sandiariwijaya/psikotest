@@ -94,7 +94,6 @@ class GuideScreen extends StatelessWidget {
                   ),
                 ),
               ),
-            const PembuatFooter(),
           ]),
         ),
       ]),
